@@ -1,0 +1,387 @@
+:root {
+	color-scheme: light dark;
+
+	--page: #f5f6f8;
+	--surface: #ffffff;
+	--surface-soft: #eef1f5;
+	--text: #20232a;
+	--muted: #687080;
+	--border: #dce1e8;
+	--accent: #0069e8;
+	--accent-soft: #e8f1ff;
+	--code: #f0f2f5;
+
+	font-synthesis: none;
+	text-rendering: optimizelegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--page: #121419;
+		--surface: #191d25;
+		--surface-soft: #202631;
+		--text: #edf0f5;
+		--muted: #a3adbd;
+		--border: #303846;
+		--accent: #79b4ff;
+		--accent-soft: #1d3049;
+		--code: #202631;
+	}
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background: var(--page);
+	color: var(--text);
+	font-family:
+		Inter,
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		sans-serif;
+}
+
+a {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+.skip-link {
+	position: absolute;
+	top: 0.5rem;
+	left: -100vw;
+	z-index: 10;
+	padding: 0.6rem 0.8rem;
+	background: var(--surface);
+}
+
+.skip-link:focus {
+	left: 0.5rem;
+}
+
+.site-shell {
+	width: min(1120px, calc(100% - 2.5rem));
+	margin-inline: auto;
+}
+
+.topbar,
+.topbar-actions,
+.language-switch,
+.site-footer {
+	display: flex;
+	align-items: center;
+}
+
+.topbar {
+	min-height: 4.5rem;
+	justify-content: space-between;
+	border-bottom: 1px solid var(--border);
+}
+
+.wordmark {
+	color: var(--text);
+	font-size: 1.05rem;
+	font-weight: 750;
+	letter-spacing: -0.06em;
+	text-decoration: none;
+}
+
+.wordmark span {
+	color: var(--accent);
+}
+
+.topbar-actions {
+	gap: 1.25rem;
+	font-size: 0.9rem;
+}
+
+.language-switch {
+	gap: 0.2rem;
+	padding: 0.2rem;
+	border: 1px solid var(--border);
+	border-radius: 0.5rem;
+	background: var(--surface);
+}
+
+.language-switch a {
+	min-width: 2rem;
+	padding: 0.25rem 0.4rem;
+	border-radius: 0.3rem;
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+}
+
+.language-switch a[aria-current='true'] {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.hero {
+	padding: 4rem 0 2.5rem;
+}
+
+.eyebrow {
+	margin-bottom: 0.8rem;
+	color: var(--accent);
+	font-size: 0.72rem;
+	font-weight: 750;
+	letter-spacing: 0.12em;
+}
+
+.hero h1 {
+	margin: 0;
+	font-size: clamp(2.5rem, 8vw, 4.8rem);
+	letter-spacing: -0.075em;
+	line-height: 1;
+}
+
+.hero-copy {
+	max-width: 42rem;
+	margin: 1.1rem 0 0;
+	color: var(--text);
+	font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+}
+
+.repo-description {
+	max-width: 42rem;
+	margin: 0.65rem 0 0;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.7rem;
+	margin: 2rem 0 0;
+}
+
+.stats div {
+	min-width: 0;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--border);
+	border-radius: 0.65rem;
+	background: var(--surface);
+}
+
+.stats dt {
+	color: var(--muted);
+	font-size: 0.75rem;
+}
+
+.stats dd {
+	overflow: hidden;
+	margin: 0.25rem 0 0;
+	font-size: 1.05rem;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.api-status {
+	margin: 0.85rem 0 0;
+	color: var(--muted);
+	font-size: 0.78rem;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 2.2rem;
+	align-items: start;
+	padding: 2rem 0 4rem;
+	border-top: 1px solid var(--border);
+}
+
+.sidebar {
+	position: sticky;
+	top: 1.5rem;
+}
+
+.sidebar h2 {
+	margin: 0 0 0.8rem;
+	font-size: 0.85rem;
+	letter-spacing: 0;
+}
+
+.document-navigation {
+	display: grid;
+	gap: 0.2rem;
+}
+
+.document-navigation a {
+	display: block;
+	padding: 0.5rem 0.65rem;
+	border-radius: 0.4rem;
+	color: var(--muted);
+	font-size: 0.88rem;
+	text-decoration: none;
+}
+
+.document-navigation a:hover,
+.document-navigation a[aria-current='page'] {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.sidebar-note {
+	margin-top: 1rem;
+	color: var(--muted);
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
+.document {
+	min-width: 0;
+	padding: clamp(1.2rem, 3vw, 2.4rem);
+	border: 1px solid var(--border);
+	border-radius: 0.75rem;
+	background: var(--surface);
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+.document > :first-child {
+	margin-top: 0;
+}
+
+.document h1,
+.document h2,
+.document h3 {
+	color: var(--text);
+	letter-spacing: -0.035em;
+}
+
+.document h1 {
+	font-size: 1.8rem;
+}
+
+.document h2 {
+	margin-top: 2rem;
+	font-size: 1.3rem;
+}
+
+.document table {
+	display: block;
+	width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.88rem;
+}
+
+.document th,
+.document td {
+	padding: 0.65rem 0.75rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+	vertical-align: top;
+}
+
+.document th {
+	background: var(--surface-soft);
+	color: var(--text);
+}
+
+.document pre {
+	overflow-x: auto;
+	padding: 1rem;
+	border: 1px solid var(--border);
+	border-radius: 0.5rem;
+	background: var(--code);
+}
+
+.document code {
+	font-size: 0.88em;
+}
+
+.document :not(pre) > code {
+	padding: 0.12rem 0.3rem;
+	border-radius: 0.25rem;
+	background: var(--code);
+}
+
+.document img {
+	max-width: 100%;
+	height: auto;
+}
+
+.site-footer {
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.2rem 0 2rem;
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 0.78rem;
+}
+
+@media (width <= 760px) {
+	.hero {
+		padding-top: 3rem;
+	}
+
+	.stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.layout {
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.sidebar {
+		position: static;
+	}
+
+	.document-navigation {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (width <= 420px) {
+	.site-shell {
+		width: min(100% - 1.25rem, 1120px);
+	}
+
+	.topbar-actions {
+		gap: 0.65rem;
+	}
+
+	.stats {
+		gap: 0.45rem;
+	}
+
+	.stats div {
+		padding: 0.7rem;
+	}
+
+	.document {
+		padding: 1rem;
+	}
+
+	.site-footer {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

@@ -1,25 +1,18 @@
-# Project Structure
+# Repository Structure
 
-A generated repository should contain only directories that serve the project.
-The following is a reference, not a mandatory layout:
+The layout is a starting point, not a required directory checklist. Keep only what a project uses and follow its native ecosystem where appropriate.
 
-```text
-project/
-├── .github/
-│   └── workflows/
-├── assets/           # Optional: images, fonts and other static assets
-├── docs/             # Optional: technical documentation
-├── scripts/          # Optional: project-specific automation
-├── src/              # Source code, following ecosystem conventions
-├── tests/            # Tests that exercise real behavior
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── LICENSE
-└── README.md
-```
+| Path                                            | Included here        | Purpose                                                         |
+| ----------------------------------------------- | -------------------- | --------------------------------------------------------------- |
+| `.github/`                                      | Yes                  | CI, issue forms, pull request template and update configuration |
+| `assets/`                                       | Yes                  | Personal brand files; optional in derived projects              |
+| `docs/`                                         | Yes                  | Technical guides and Spanish translations                       |
+| `scripts/`                                      | Yes                  | Reusable Bash utilities                                         |
+| `src/`                                          | Yes                  | Empty source-code starting point                                |
+| `tests/`                                        | Yes                  | Tests for the included scripts                                  |
+| `template-site/`                                | This repository only | Bilingual documentation website and its local tooling           |
+| `README.md`                                     | Yes                  | Project overview and usage                                      |
+| `LICENSE`                                       | Yes                  | MIT license                                                     |
+| `.editorconfig`, `.gitattributes`, `.gitignore` | Yes                  | Editor and Git defaults                                         |
 
-A small CLI may need only `src/`, `tests/` and a README. A library may need
-examples, API documentation and packaging metadata. A web application may need
-separate application and public-asset directories. Do not create empty folders
-just to match this diagram.
+The documentation website and its Pages workflow are guarded for `carloslurquim/template`. A repository created from this template can remove `template-site/`, `.github/workflows/pages.yml` and the matching npm Dependabot entry without affecting its own website.
