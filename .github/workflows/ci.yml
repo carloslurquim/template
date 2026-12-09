@@ -24,6 +24,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version: stable
+          cache: false
 
       - name: Install validators
         run: |
@@ -38,7 +39,7 @@ jobs:
           for shell_file in "${shell_files[@]}"; do
             bash -n "$shell_file"
           done
-          shellcheck "${shell_files[@]}"
+          shellcheck -x "${shell_files[@]}"
           shfmt -d -i 0 -ci "${shell_files[@]}"
 
       - name: Run script tests

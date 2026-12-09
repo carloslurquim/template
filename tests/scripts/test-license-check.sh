@@ -2,7 +2,7 @@
 
 set -Eeuo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd -P)
-# shellcheck source=../lib/assertions.sh
+# shellcheck source=./tests/lib/assertions.sh
 source "$ROOT/tests/lib/assertions.sh"
 
 fixture=$(mktemp -d)
