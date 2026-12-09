@@ -102,7 +102,7 @@ else
 fi
 
 if command -v shellcheck >/dev/null 2>&1 && ((${#shell_files[@]})); then
-	if shellcheck "${shell_files[@]}"; then
+	if shellcheck -x "${shell_files[@]}"; then
 		common::success 'ShellCheck'
 	else
 		common::error 'ShellCheck reported issues.'
