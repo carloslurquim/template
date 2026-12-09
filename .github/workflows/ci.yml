@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Go for actionlint
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+
+      - name: Install validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck shfmt yamllint
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Check shell syntax and style
+        run: |
+          mapfile -d '' shell_files < <(find scripts tests -type f -name '*.sh' -print0)
+          for shell_file in "${shell_files[@]}"; do
+            bash -n "$shell_file"
+          done
+          shellcheck "${shell_files[@]}"
+          shfmt -d -i 0 -ci "${shell_files[@]}"
+
+      - name: Run script tests
+        run: bash tests/run.sh
+
+      - name: Validate workflows
+        run: scripts/maintenance/workflow-check.sh --strict
+
+      - name: Inspect repository
+        run: scripts/maintenance/repo-check.sh --skip-workflows
