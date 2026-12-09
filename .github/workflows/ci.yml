@@ -29,8 +29,9 @@ jobs:
       - name: Install validators
         run: |
           sudo apt-get update
-          sudo apt-get install --yes shellcheck shfmt yamllint
+          sudo apt-get install --yes shellcheck yamllint
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          go install mvdan.cc/sh/v3/cmd/shfmt@v3.14.1
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Check shell syntax and style
