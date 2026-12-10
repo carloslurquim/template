@@ -10,104 +10,115 @@
 		<meta name="color-scheme" content="light dark" />
 		<meta
 			http-equiv="Content-Security-Policy"
-			content="default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; script-src 'self'; connect-src https://api.github.com; img-src 'self' https: data:; font-src 'self' https://cdn.jsdelivr.net data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+			content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
 		/>
+		<script src="./assets/theme.js"></script>
 		<title>template · Documentation</title>
 		<link
 			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/tacit-css@1.9.7/dist/tacit-css.min.css"
+			href="./assets/vendor/tacit-css.min.css"
 			integrity="sha384-D/LLHCkqHnoJ7y04sSEBX95s7wMjBn45wtHneRfp03QBgt6+a6Pz2eLUC4N1CAI0"
-			crossorigin="anonymous"
 		/>
 		<link rel="stylesheet" href="./assets/site.css" />
 		<script type="module" src="./assets/site.js"></script>
 	</head>
 	<body>
-		<a class="skip-link" href="#main-content">Skip to content</a>
+		<a class="skip-link" href="#main-content" data-copy="skip">Skip to content</a>
 		<div class="site-shell">
 			<header class="topbar">
-				<a class="wordmark" href="./" aria-label="template documentation home"
-					>template<span>/</span></a
-				>
-				<div class="topbar-actions">
-					<a
-						id="source-link"
-						href="https://github.com/carloslurquim/template"
-						target="_blank"
-						rel="noopener noreferrer"
-						>GitHub ↗</a
+				<a href="./" aria-label="Carlos Lurqui — template documentation">
+					<img
+						class="brand brand-light"
+						src="./assets/brand/logo-light.svg"
+						alt="Carlos Lurqui — Software Developer &amp; Engineer"
+						width="280"
+						height="72"
+					/>
+					<img
+						class="brand brand-dark"
+						src="./assets/brand/logo-dark.svg"
+						alt="Carlos Lurqui — Software Developer &amp; Engineer"
+						width="280"
+						height="72"
+					/>
+				</a>
+				<div class="topbar-controls">
+					<label class="theme-control"
+						><span class="visually-hidden" data-copy="theme">Theme</span
+						><select id="theme" aria-label="Theme">
+							<option value="auto" data-copy="auto">Auto</option>
+							<option value="light" data-copy="light">Light</option>
+							<option value="dark" data-copy="dark">Dark</option>
+						</select></label
 					>
 					<nav class="language-switch" aria-label="Language">
-						<a href="?lang=en" data-language="en" aria-current="true">EN</a>
-						<a href="?lang=es" data-language="es">ES</a>
+						<a href="?lang=en" data-language="en" aria-current="true" lang="en">EN</a
+						><a href="?lang=es" data-language="es" lang="es">ES</a>
 					</nav>
 				</div>
 			</header>
-
-			<section class="hero" aria-labelledby="page-title">
-				<p class="eyebrow" id="eyebrow">PERSONAL REPOSITORY STANDARD</p>
-				<h1 id="page-title">template</h1>
-				<p class="hero-copy" id="hero-copy">
-					A small, language-agnostic starting point for personal software repositories.
-				</p>
-				<p class="repo-description" id="repo-description">Loading repository metadata…</p>
-				<dl class="stats">
-					<div>
-						<dt id="version-label">Version</dt>
-						<dd id="stat-version">—</dd>
-					</div>
-					<div>
-						<dt id="files-label">Files</dt>
-						<dd id="stat-files">—</dd>
-					</div>
-					<div>
-						<dt id="stars-label">Stars</dt>
-						<dd id="stat-stars">—</dd>
-					</div>
-					<div>
-						<dt id="push-label">Last push</dt>
-						<dd id="stat-push">—</dd>
-					</div>
-				</dl>
-				<p class="api-status" id="api-status" role="status">Loading public GitHub API data…</p>
-			</section>
-
-			<main class="layout" id="main-content">
-				<aside class="sidebar">
-					<h2 id="contents-title">Documentation</h2>
-					<nav
-						id="document-navigation"
-						class="document-navigation"
-						aria-label="Documentation pages"
-					>
-						<p>Loading pages…</p>
-					</nav>
-					<p class="sidebar-note" id="sidebar-note">
-						Pages are read from this repository and rendered by GitHub.
+			<main id="main-content">
+				<section class="hero" aria-labelledby="page-title">
+					<p class="eyebrow">CARLOSLURQUIM / GITHUB</p>
+					<h1 id="page-title">template<span>/</span></h1>
+					<p id="repo-description" class="description" lang="en">Loading repository metadata…</p>
+					<p class="repository-link">
+						<a href="https://github.com/carloslurquim/template" data-copy="repository"
+							>Source repository ↗</a
+						><span id="license"></span>
 					</p>
-				</aside>
-				<article class="document" id="document-content" tabindex="-1" aria-live="polite">
-					<p>Loading Markdown from GitHub…</p>
-				</article>
+					<dl class="stats">
+						<div>
+							<dt data-copy="version">Version</dt>
+							<dd id="stat-version">—</dd>
+						</div>
+						<div>
+							<dt data-copy="stars">Stars</dt>
+							<dd id="stat-stars">—</dd>
+						</div>
+						<div>
+							<dt>Forks</dt>
+							<dd id="stat-forks">—</dd>
+						</div>
+						<div>
+							<dt data-copy="updated">Last push</dt>
+							<dd id="stat-updated">—</dd>
+						</div>
+					</dl>
+					<details>
+						<summary data-copy="versions">Tags &amp; releases</summary>
+						<div id="versions-content"></div>
+					</details>
+				</section>
+				<section class="reader" aria-labelledby="contents-title">
+					<div class="reader-heading">
+						<h2 id="contents-title" data-copy="documentation">Documentation</h2>
+						<button type="button" id="refresh" data-copy="refresh">Refresh</button>
+					</div>
+					<nav id="document-navigation" aria-label="Documentation"></nav>
+					<p class="status" id="api-status" role="status"></p>
+					<article class="document" id="document-content" aria-live="polite" aria-busy="true">
+						<p>Loading Markdown from GitHub…</p>
+					</article>
+					<a
+						id="source-link"
+						href="https://github.com/carloslurquim/template/blob/main/README.md"
+						data-copy="source"
+						>View Markdown source ↗</a
+					>
+				</section>
 			</main>
-
-			<footer class="site-footer">
-				<span id="footer-copy">© Carlos Lurqui</span>
-				<a
-					href="https://github.com/carloslurquim/template"
-					target="_blank"
-					rel="noopener noreferrer"
-					>Source repository ↗</a
-				>
+			<footer>
+				<span>© Carlos Lurqui</span><span data-copy="api">Content from the GitHub API.</span>
 			</footer>
-			<noscript>
-				<p>
-					This documentation site requires JavaScript to read public repository files. Open the
+			<noscript
+				><p>
+					JavaScript is required to load repository content.
 					<a href="https://github.com/carloslurquim/template/tree/main/docs"
-						>Markdown documentation on GitHub</a
-					>.
-				</p>
-			</noscript>
+						>Read the documentation on GitHub.</a
+					>
+				</p></noscript
+			>
 		</div>
 	</body>
 </html>
