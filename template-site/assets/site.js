@@ -4,7 +4,7 @@ import {
 	documentPath,
 	stableRelease,
 	firstParagraph,
-} from './github.mjs';
+} from './github.mjs?v=3606d06cf046';
 
 const OWNER = 'carloslurquim';
 const REPOSITORY = 'template';
