@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +18,20 @@ test('the site includes its local stylesheet and module script', () => {
 	assert.match(html, /\.\/assets\/site\.js/);
 });
 
-test('Tacit is pinned and its stylesheet integrity is declared', () => {
-	assert.match(html, /tacit-css@1\.9\.7/);
-	assert.match(html, /integrity="sha384-/);
-	assert.match(html, /crossorigin="anonymous"/);
+test('local Tacit stylesheet matches its declared integrity', async () => {
+	const stylesheet = html.match(/<link\b[^>]*href="\.\/assets\/vendor\/tacit-css\.min\.css"[^>]*>/);
+
+	assert.ok(stylesheet, 'The local Tacit stylesheet link is missing');
+
+	const integrity = stylesheet[0].match(/integrity="([^"]+)"/);
+
+	assert.ok(integrity, 'The stylesheet integrity attribute is missing');
+
+	const css = await readFile(path.join(siteDirectory, 'assets/vendor/tacit-css.min.css'));
+
+	const expected = 'sha384-' + createHash('sha384').update(css).digest('base64');
+
+	assert.equal(integrity[1], expected);
 });
 
 test('the website reads repository data and Markdown from the public GitHub API', () => {
